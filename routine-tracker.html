@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1f3a2f">
+  <meta name="description" content="Ritual is a calm daily routine tracker with time blocks, streaks, weekly analytics, reminders, and private local storage.">
+  <title>Ritual · Daily Routine Tracker</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231f3a2f'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23ffb56b'/%3E%3Cg stroke='%23ffb56b' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M32 8v7M32 49v7M8 32h7M49 32h7M15 15l5 5M44 44l5 5M49 15l-5 5M20 44l-5 5'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="routine-style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Inline icon sprite -->
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="icon-bell" viewBox="0 0 24 24"><path d="M18 8.5a6 6 0 0 0-12 0c0 6.5-2.5 7-2.5 8.5h17c0-1.5-2.5-2-2.5-8.5Z"/><path d="M9.8 20a2.4 2.4 0 0 0 4.4 0"/></symbol>
+    <symbol id="icon-bell-off" viewBox="0 0 24 24"><path d="M8.6 4.6A6 6 0 0 1 18 8.5c0 2.7.4 4.3 1 5.4M5.5 9.5c-.1 4.7-2 5.5-2 7.5h13.4"/><path d="M9.8 20a2.4 2.4 0 0 0 4.4 0M3 3l18 18"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+    <symbol id="icon-upload" viewBox="0 0 24 24"><path d="M12 15V3m0 0L8 7m4-4l4 4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+    <symbol id="icon-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></symbol>
+    <symbol id="icon-chevron-up" viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></symbol>
+    <symbol id="icon-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="icon-grip" viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.4" fill="currentColor" stroke="none"/><circle cx="15" cy="6" r="1.4" fill="currentColor" stroke="none"/><circle cx="9" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="9" cy="18" r="1.4" fill="currentColor" stroke="none"/><circle cx="15" cy="18" r="1.4" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+    <symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="icon-flame" viewBox="0 0 24 24"><path d="M12 22c4 0 7-3 7-7 0-3-2-5-3.5-7C14.5 6.5 13 4 13 2c-1 2.5-4 4.5-5.5 7.5C6 12 5 13.5 5 15c0 4 3 7 7 7Z"/><path d="M12 22c-2 0-3.5-1.6-3.5-3.6 0-1.8 1.4-2.8 2.2-4.4.9 1.2 4.8 2.4 4.8 4.4 0 2-1.5 3.6-3.5 3.6Z"/></symbol>
+    <symbol id="icon-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H5v1.5A3.5 3.5 0 0 0 8.5 11M16 6h3v1.5A3.5 3.5 0 0 1 15.5 11M12 13v4M8.5 20h7M10 17h4v3h-4z"/></symbol>
+    <symbol id="icon-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="icon-inbox" viewBox="0 0 24 24"><path d="M4 13l2.5-8h11L20 13v6H4v-6Z"/><path d="M4 13h4.5l1.2 2.5h4.6L15.5 13H20"/></symbol>
+    <symbol id="icon-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V13M12 16.5v.01"/></symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.01"/></symbol>
+  </svg>
+
+  <div class="app">
+    <!-- ========================= TOP BAR ========================= -->
+    <header class="topbar">
+      <a class="brand" href="#main" aria-label="Ritual — daily routine tracker">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="5.5" fill="currentColor"/>
+            <g stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <path d="M16 3.5v4M16 24.5v4M3.5 16h4M24.5 16h4M7.2 7.2l2.8 2.8M22 22l2.8 2.8M24.8 7.2L22 10M10 22l-2.8 2.8"/>
+            </g>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">Ritual</span>
+          <span class="brand-tag">Daily routine tracker</span>
+        </span>
+      </a>
+
+      <div class="topbar-actions">
+        <button class="btn btn-pill reminder-toggle" id="remindersBtn" type="button" aria-pressed="false" title="Turn reminders on or off">
+          <svg class="icon" aria-hidden="true"><use id="remindersBtnIcon" href="#icon-bell-off"></use></svg>
+          <span id="remindersBtnLabel">Reminders off</span>
+        </button>
+        <button class="btn btn-primary" id="addTaskTopBtn" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg>
+          <span>New routine</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ========================= HERO / TODAY ========================= -->
+      <section class="hero" aria-labelledby="greeting">
+        <div class="hero-art" aria-hidden="true">
+          <span class="hero-sun"></span>
+          <span class="hero-ring hero-ring-1"></span>
+          <span class="hero-ring hero-ring-2"></span>
+        </div>
+
+        <div class="hero-copy">
+          <p class="hero-date" id="todayDate">Today</p>
+          <h1 id="greeting">Good morning.</h1>
+          <p class="hero-sub" id="heroSub">A fresh day. Pick one small thing to start.</p>
+          <div class="hero-next" id="nextUpChip" hidden>
+            <span class="hero-next-dot" aria-hidden="true"></span>
+            <span id="nextUpText"></span>
+          </div>
+        </div>
+
+        <div class="hero-stats">
+          <div class="ring-wrap">
+            <svg class="ring" id="progressRing" viewBox="0 0 140 140" role="img" aria-label="Today's progress: 0 percent">
+              <defs>
+                <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ffd58a"/>
+                  <stop offset="100%" stop-color="#ff8b5e"/>
+                </linearGradient>
+              </defs>
+              <circle class="ring-track" cx="70" cy="70" r="56"/>
+              <circle class="ring-fill" id="ringFill" cx="70" cy="70" r="56" transform="rotate(-90 70 70)"/>
+            </svg>
+            <div class="ring-center" aria-hidden="true">
+              <span class="ring-percent" id="ringPercent">0%</span>
+              <span class="ring-caption" id="ringCaption">0 of 0 done</span>
+            </div>
+          </div>
+
+          <dl class="hero-numbers">
+            <div class="stat">
+              <dt><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-flame"></use></svg>Streak</dt>
+              <dd><span id="streakCount">0</span><small id="streakUnit">days</small></dd>
+            </div>
+            <div class="stat">
+              <dt><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-trophy"></use></svg>Best</dt>
+              <dd><span id="bestStreak">0</span><small>days</small></dd>
+            </div>
+            <div class="stat">
+              <dt><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-target"></use></svg>Daily goal</dt>
+              <dd><span>80%</span></dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <div class="layout">
+        <!-- ========================= ROUTINES ========================= -->
+        <section class="routines" aria-labelledby="routinesTitle">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Your plan</p>
+              <h2 id="routinesTitle">Today's routines</h2>
+            </div>
+            <button class="btn btn-ghost btn-small" id="addBlockBtn" type="button">
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-plus"></use></svg>
+              <span>Add time block</span>
+            </button>
+          </div>
+          <div id="categoryList" class="category-list"></div>
+        </section>
+
+        <!-- ========================= SIDEBAR ========================= -->
+        <aside class="sidebar" aria-label="Insights and settings">
+          <section class="card week-card" aria-labelledby="weekTitle">
+            <div class="card-head">
+              <div class="card-title-group">
+                <span class="card-icon" aria-hidden="true"><svg class="icon"><use href="#icon-calendar"></use></svg></span>
+                <h2 id="weekTitle">Last 7 days</h2>
+              </div>
+              <span class="pill" id="weekAvg">No data yet</span>
+            </div>
+            <div class="week-chart" id="weekChart" role="group" aria-label="Completion over the last seven days. Select a day to see details."></div>
+            <div class="week-legend" aria-hidden="true">
+              <span><i class="legend-dot legend-dot-goal"></i>At goal · 80%+</span>
+              <span><i class="legend-dot legend-dot-partial"></i>In progress</span>
+            </div>
+            <p class="week-detail" id="weekDetail" aria-live="polite"></p>
+          </section>
+
+          <section class="card reminder-card" aria-labelledby="reminderTitle">
+            <div class="card-head">
+              <div class="card-title-group">
+                <span class="card-icon" aria-hidden="true"><svg class="icon"><use href="#icon-bell"></use></svg></span>
+                <h2 id="reminderTitle">Reminders</h2>
+              </div>
+              <span class="status-pill" id="reminderPill">Off</span>
+            </div>
+            <p class="reminder-next" id="reminderNext">Reminders are off</p>
+            <p class="card-hint" id="reminderHint">Turn them on to get a gentle nudge when a routine is due.</p>
+            <button class="btn btn-soft btn-block" id="reminderCardBtn" type="button">Turn on reminders</button>
+          </section>
+
+          <section class="card backup-card" aria-labelledby="backupTitle">
+            <div class="card-head">
+              <div class="card-title-group">
+                <span class="card-icon" aria-hidden="true"><svg class="icon"><use href="#icon-inbox"></use></svg></span>
+                <h2 id="backupTitle">Backup</h2>
+              </div>
+            </div>
+            <p class="card-hint">Your routines live only in this browser. Export a backup before switching devices or clearing your data.</p>
+            <div class="backup-actions">
+              <button class="btn btn-outline btn-small" id="exportBtn" type="button">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-download"></use></svg>
+                <span>Export</span>
+              </button>
+              <button class="btn btn-outline btn-small" id="importBtn" type="button">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-upload"></use></svg>
+                <span>Import</span>
+              </button>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>Ritual keeps your data private in this browser. Small steps, every day.</p>
+    </footer>
+  </div>
+
+  <!-- Hidden import input -->
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+
+  <!-- ========================= TASK DIALOG ========================= -->
+  <dialog class="modal" id="taskDialog" aria-labelledby="taskDialogTitle">
+    <form id="taskForm" novalidate>
+      <header class="modal-head">
+        <div>
+          <p class="eyebrow" id="taskDialogKicker">New routine</p>
+          <h2 id="taskDialogTitle">Add a routine</h2>
+        </div>
+        <button class="icon-btn" type="button" data-close-dialog aria-label="Close dialog">
+          <svg class="icon" aria-hidden="true"><use href="#icon-x"></use></svg>
+        </button>
+      </header>
+
+      <div class="modal-body">
+        <div class="field">
+          <label for="taskTitle">Routine name</label>
+          <input id="taskTitle" name="title" type="text" maxlength="70" autocomplete="off" placeholder="e.g. Drink a glass of water" aria-describedby="taskError">
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="taskCategory">Time block</label>
+            <select id="taskCategory" name="category"></select>
+          </div>
+          <div class="field">
+            <label for="taskTime">Time</label>
+            <input id="taskTime" name="time" type="time">
+          </div>
+        </div>
+
+        <fieldset class="field fieldset-reset">
+          <legend>Icon</legend>
+          <div class="emoji-grid" id="taskIconPicker" role="group" aria-label="Choose an icon"></div>
+        </fieldset>
+
+        <div class="field">
+          <label for="taskNotes">Note <span class="optional">optional</span></label>
+          <input id="taskNotes" name="notes" type="text" maxlength="140" autocomplete="off" placeholder="A little reminder of why it matters">
+        </div>
+
+        <label class="switch-row" for="taskNotify">
+          <span class="switch-copy">
+            <span class="switch-label">Remind me</span>
+            <span class="switch-hint">Get a nudge at the scheduled time</span>
+          </span>
+          <input class="switch-input" id="taskNotify" name="notify" type="checkbox">
+          <span class="switch-ui" aria-hidden="true"></span>
+        </label>
+
+        <p class="form-error" id="taskError" role="alert" hidden></p>
+      </div>
+
+      <footer class="modal-actions">
+        <button class="btn btn-ghost" type="button" data-close-dialog>Cancel</button>
+        <button class="btn btn-primary" id="taskSubmitBtn" type="button">Add routine</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- ========================= TIME BLOCK DIALOG ========================= -->
+  <dialog class="modal modal-small" id="blockDialog" aria-labelledby="blockDialogTitle">
+    <form id="blockForm" novalidate>
+      <header class="modal-head">
+        <div>
+          <p class="eyebrow">Time block</p>
+          <h2 id="blockDialogTitle">Add a time block</h2>
+        </div>
+        <button class="icon-btn" type="button" data-close-dialog aria-label="Close dialog">
+          <svg class="icon" aria-hidden="true"><use href="#icon-x"></use></svg>
+        </button>
+      </header>
+
+      <div class="modal-body">
+        <div class="field">
+          <label for="blockName">Block name</label>
+          <input id="blockName" name="name" type="text" maxlength="24" autocomplete="off" placeholder="e.g. Lunch break, Wind-down" aria-describedby="blockError">
+        </div>
+
+        <fieldset class="field fieldset-reset">
+          <legend>Icon</legend>
+          <div class="emoji-grid" id="blockIconPicker" role="group" aria-label="Choose an icon"></div>
+        </fieldset>
+
+        <p class="form-error" id="blockError" role="alert" hidden></p>
+      </div>
+
+      <footer class="modal-actions">
+        <button class="btn btn-ghost" type="button" data-close-dialog>Cancel</button>
+        <button class="btn btn-primary" id="blockSubmitBtn" type="button">Add block</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- ========================= CONFIRM DIALOG ========================= -->
+  <dialog class="modal modal-small confirm-modal" id="confirmDialog" aria-labelledby="confirmTitle" aria-describedby="confirmMessage">
+    <div class="confirm-body">
+      <span class="confirm-icon" id="confirmIcon" aria-hidden="true">
+        <svg class="icon"><use href="#icon-trash"></use></svg>
+      </span>
+      <h2 id="confirmTitle">Are you sure?</h2>
+      <p id="confirmMessage"></p>
+    </div>
+    <footer class="modal-actions">
+      <button class="btn btn-ghost" id="confirmCancelBtn" type="button">Cancel</button>
+      <button class="btn btn-danger" id="confirmOkBtn" type="button">Delete</button>
+    </footer>
+  </dialog>
+
+  <!-- Toasts -->
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="false"></div>
+
+  <noscript>
+    <div class="noscript-banner">Ritual needs JavaScript enabled to save and track your routines in this browser.</div>
+  </noscript>
+
+  <script src="routine-app.js"></script>
+</body>
+</html>
